@@ -4,7 +4,6 @@
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
     wrappers.url = "github:nix-community/nix-wrapper-modules";
-    syntaqlite.url = "github:LalitMaganti/syntaqlite";
   };
 
   outputs = {nixpkgs, ...} @ inputs: let
@@ -32,7 +31,7 @@
           ruff
 
           # sqlite
-          inputs.syntaqlite.packages.${system}.default
+          sleek
 
           # typescript
           typescript-language-server

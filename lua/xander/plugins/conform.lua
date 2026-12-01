@@ -5,7 +5,7 @@ require("conform").setup({
     formatters_by_ft = {
         c = { "clang-format" },
         sh = { "beautysh" },
-        sql = { "syntaqlite" },
+        sql = { "sleek" },
     },
     ---@type conform.DefaultFormatOpts
     default_format_opts = {

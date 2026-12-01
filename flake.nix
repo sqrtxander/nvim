@@ -4,20 +4,16 @@
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
     wrappers.url = "github:nix-community/nix-wrapper-modules";
+    snytaqlite = "github:LalitMaganti/syntaqlite";
   };
 
   outputs = {nixpkgs, ...} @ inputs: let
     supportedSystems = ["x86_64-linux" "aarch64-linux" "x86_64-darwin" "aarch64-darwin"];
-    forAllSystems = f:
-      nixpkgs.lib.genAttrs supportedSystems (
-        system:
-          f (
-            import nixpkgs {inherit system;}
-          )
-      );
+    forAllSystems = nixpkgs.lib.genAttrs supportedSystems;
   in {
     packages = forAllSystems (
-      pkgs: let
+      system: let
+        pkgs = nixpkgs.pkgs.${system};
         pkgList = with pkgs; [
           # bash
           bash-language-server
@@ -34,6 +30,9 @@
           # python
           ty
           ruff
+
+          # sqlite
+          inputs.syntaqlite.packages.
 
           # typescript
           typescript-language-server

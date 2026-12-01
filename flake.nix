@@ -13,7 +13,7 @@
   in {
     packages = forAllSystems (
       system: let
-        pkgs = nixpkgs.pkgs.${system};
+        pkgs = nixpkgs.packages.${system};
         pkgList = with pkgs; [
           # bash
           bash-language-server

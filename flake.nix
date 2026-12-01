@@ -4,7 +4,7 @@
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
     wrappers.url = "github:nix-community/nix-wrapper-modules";
-    snytaqlite.url = "github:LalitMaganti/syntaqlite";
+    syntaqlite.url = "github:LalitMaganti/syntaqlite";
   };
 
   outputs = {nixpkgs, ...} @ inputs: let
@@ -13,7 +13,7 @@
   in {
     packages = forAllSystems (
       system: let
-        pkgs = nixpkgs.packages.${system};
+        pkgs = nixpkgs.legacyPackages.${system};
         pkgList = with pkgs; [
           # bash
           bash-language-server
@@ -32,7 +32,7 @@
           ruff
 
           # sqlite
-          inputs.syntaqlite.packages.
+          inputs.syntaqlite.packages.${system}.default
 
           # typescript
           typescript-language-server

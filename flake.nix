@@ -4,7 +4,7 @@
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
     wrappers.url = "github:nix-community/nix-wrapper-modules";
-    snytaqlite = "github:LalitMaganti/syntaqlite";
+    snytaqlite.url = "github:LalitMaganti/syntaqlite";
   };
 
   outputs = {nixpkgs, ...} @ inputs: let

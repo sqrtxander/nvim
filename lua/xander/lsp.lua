@@ -2,6 +2,7 @@ vim.lsp.enable({
     "bashls", -- bash
     "clangd", -- c
     "emmylua_ls", -- lua
+    "hls", -- haskell
     "nixd", -- nix
     "ocamllsp", -- ocaml
     "tinymist", -- typst

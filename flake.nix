@@ -18,6 +18,11 @@
           bash-language-server
           beautysh
 
+          # haskell
+          haskell-language-server
+          fourmolu
+          haskellPackages.cabal-fmt
+
           # lua
           emmylua-ls
           stylua
